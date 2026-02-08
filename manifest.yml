@@ -1,0 +1,40 @@
+lzc-sdk-version: "0.1"
+name: Joomla CMS
+package: xyz.mxue.joomlacms
+version: 0.0.1
+description: Joomla! 内容管理系统主页
+homepage: https://github.com/joomla/joomla-cms
+author: joomla
+application:
+  subdomain: joomlacms
+  background_task: false
+  multi_instance: false
+  gpu_accel: false
+  kvm_accel: false
+  usb_accel: false
+  routes:
+    - /=http://joomla.xyz.mxue.joomlacms.lzcapp:80/
+services:
+  joomla:
+    image: registry.lazycat.cloud/mxuexxmy/library/joomla:7beb468f0cf4e76a
+    environment:
+      - JOOMLA_DB_HOST=db
+      - JOOMLA_DB_USER=joomla
+      - JOOMLA_DB_PASSWORD=examplepass
+      - JOOMLA_DB_NAME=joomla_db
+      - JOOMLA_SITE_NAME=Joomla
+      - JOOMLA_ADMIN_USER=Joomla Hero
+      - JOOMLA_ADMIN_USERNAME=joomla
+      - JOOMLA_ADMIN_PASSWORD=joomla@secured
+      - JOOMLA_ADMIN_EMAIL=joomla@example.com
+    binds:
+      - /lzcapp/var/html:/var/www/html
+  db:
+    image: registry.lazycat.cloud/mxuexxmy/library/mysql:782d31035f4936a2
+    environment:
+      - MYSQL_DATABASE=joomla_db
+      - MYSQL_USER=joomla
+      - MYSQL_PASSWORD=examplepass
+      - MYSQL_RANDOM_ROOT_PASSWORD=1
+    binds:
+      - /lzcapp/var/mysql:/var/lib/mysql

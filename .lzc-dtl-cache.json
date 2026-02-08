@@ -1,0 +1,38 @@
+{
+  "name": "Joomla CMS",
+  "package": "xyz.mxue.joomlacms",
+  "description": "Joomla! 内容管理系统主页",
+  "homepage": "https://github.com/joomla/joomla-cms",
+  "author": "joomla",
+  "app_features": [],
+  "subdomain": "joomlacms",
+  "version": "0.0.1",
+  "iconPath": "lzc-app-icon.png",
+  "composePath": "docker-compose.yml",
+  "unsupported_platforms": [],
+  "lastRouteType": "from_compose",
+  "port_mappings": {
+    "joomla_8080_80": {
+      "use": true,
+      "type": "http",
+      "path": "/",
+      "targetPath": "/"
+    }
+  },
+  "image_joomla": {
+    "originalImage": "joomla",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/library/joomla:7beb468f0cf4e76a",
+    "timestamp": "2025-03-09T05:42:30.281Z"
+  },
+  "joomla_volume_joomla_data_/var/www/html_action": "emptyDir",
+  "joomla_volume_/var/www/html_location": "app_data",
+  "image_mysql_8.0": {
+    "originalImage": "mysql:8.0",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/library/mysql:782d31035f4936a2",
+    "timestamp": "2025-03-09T05:43:06.500Z"
+  },
+  "db_volume_db_data_/var/lib/mysql_action": "emptyDir",
+  "db_volume_/var/lib/mysql_location": "app_data"
+}
